@@ -52,7 +52,7 @@ if ! command -v sudo &> /dev/null; then
     exit 1
 fi
 if ! sudo -v; then
-    error "Error: sudo authentication failed. This user needs sudo access to run win11.sh."
+    error "Error: sudo authentication failed. This user needs sudo access to run .sh."
     exit 1
 fi
 
@@ -122,7 +122,7 @@ if ! sudo pvesm status | sudo grep -q "^$ISO_STORAGE_ID"; then
 fi
 
 info "Searching for Windows 11 ISO in $ISO_PATH_ROOT..."
-FOUND_ISO=$(sudo find "$ISO_PATH_ROOT" -maxdepth 1 -name "Win11*.iso" -type f | sudo head -n 1)
+FOUND_ISO=$(sudo find "$ISO_PATH_ROOT" -maxdepth 1 -name "Windows11*.iso" -type f | sudo head -n 1)
 
 if [ -n "$FOUND_ISO" ]; then
     WIN_ISO=$(sudo basename "$FOUND_ISO")
